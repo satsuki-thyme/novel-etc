@@ -13,22 +13,15 @@ details:
         charm:
           title:
             blank
-          
+
           entity:
             predicament:
               blank
-            
+
             normaly:
               blank
-            
+
         desire:
-          title:
-            blank
-          
-          conflict:
-            blank
-          
-          background connected to desire:
-            blank
+          blank
 
 

@@ -7,35 +7,34 @@
 # o888o o888o `Y888""8o o888o o888o o888o `Y8bod8P'     `Y8bod8P' `Y888""8o o888o o888o o888o o888o `Y8bod8P' d888b    
 
   - dn: # 名前
-    desire:
-      blank # 欲求
+    type:
+      試練 # プロットタイプ
 
-    plot requirements:
-      type:
-        試練 # プロットタイプ
+    contents:
+      theme:
+        blank # 課題
 
-      contents:
-        theme:
-          blank # 課題
+      desire:
+        blank # 欲求
 
-        inner self that confront (weaknesses):
-          blank # 克服する弱点
+      antagonist:
+        blank # 敵対者・物事
 
-        antagonist:
-          blank # 敵対者・物事
+      inner self that confront (weaknesses):
+        blank # 克服する弱点
 
-        how to overcome:
-          blank # 試練を乗り越える方法
+      how to overcome:
+        blank # 試練を乗り越える方法
 
-        inner change:
-          blank # 内面の変化
+      inner change:
+        blank # 内面の変化
 
-        right point:
-          blank # 試練突破に関わる正しいポイント
+      right point:
+        blank # 試練突破に関わる正しいポイント
 
-        wrong point:
-          blank # 試練失敗に関わる間違ったポイント
+      wrong point:
+        blank # 試練失敗に関わる間違ったポイント
 
-    what to do:
-      blank # けっきょく何をするのか
+      what to did:
+        blank # けっきょく何をしたのか
 

@@ -1,0 +1,2336 @@
+{
+    "highlight.regexes": {
+/* # text
+   ## ##         .                             .
+   ## ##       .o8                           .o8
+ #########   .o888oo  .ooooo.  oooo    ooo .o888oo
+   ## ##       888   d88' `88b  `88b..8P'    888
+ #########     888   888ooo888    Y888'      888
+   ## ##       888 . 888    .o  .o8"'88b     888 .
+   ## ##       "888" `Y8bod8P' o88'   888o   "888"
+*/
+        // notice: 特に接近に注意したい語
+        "(?<!^ *[./$:-].*|(?!.*@).* .*)(姿(?!勢)|麗姿|様子|面持ち|面立ち|様相|形相|人相|容姿|外見|気配|(?<!貴)様|態度|顔([付つ]き)?|表情|顔貌|容貌|風貌|相貌|面差し|面相|面容|面貌|面影|満面|相好|顔立ち|容相|美容|美相|美貌|美顔|麗容|顔面|瞳|眼|視線|視界|双眸|目(?!視)|目つき|目付き|目差し|眼差|(?<=｜眼差《まなざ》)し|眼光|苦笑|微笑|笑顔|笑声|笑)": {
+            "filterFileRegex": "tex-\\d{3}\\.txt",
+            "regexFlags": "gmu",
+            "decorations": [
+                {
+                    "color": "#f888f2"
+                }
+            ]
+        },
+        // notice: となっている、となっていた
+        "(?<!^ *[./$:-].*|(?!.*@).* .*)((?<=に|と)なってい(?=る|た))(?=[―…。、」』）？！])": {
+            "filterFileRegex": "tex-\\d{3}\\.txt",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#f888f2"
+                }
+            ]
+        },
+        // notice: という
+        "(?<!^ *[./$:-].*|(?!.*@).* .*)(?<!だ)(という)(?!のに)(?=こと|の|もの|わけ|\\p{scx=Han})": {
+            "filterFileRegex": "tex-\\d{3}\\.txt",
+            "regexFlags": "gmu",
+            "decorations": [
+                {
+                    "color": "#f888f2"
+                }
+            ]
+        },
+        // notice: すること（サ変名詞に「～すること」）
+        "(?<!^ *[./$:-].*|(?!.*@).* .*)(すること)": {
+            "filterFileRegex": "tex-\\d{3}\\.txt",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#f888f2"
+                }
+            ]
+        },
+        // notice: ほど
+        "(?<!^ *[./$:-].*|(?!.*@).* .*)((?<!(?<!(?![―…。、「『〈《（」』〉》）？！])\\p{scx=Han})さ|なる|よ)ほど(?=[がだでにのはへを]|\\p{scx=Han}))": {
+            "filterFileRegex": "tex-\\d{3}\\.txt",
+            "regexFlags": "gmu",
+            "decorations": [
+                {
+                    "color": "#f888f2"
+                }
+            ]
+        },
+        // notice: げ（眠たげ）
+        "(?<!^ *[./$:-].*|(?!.*@).* .*)(?<![あさ])(げ)(?![たつてとる]|ない)": {
+            "filterFileRegex": "tex-\\d{3}\\.txt",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#f888f2"
+                }
+            ]
+        },
+        // notice: らし（い）
+        "(?<!^ *[./$:-].*|(?!.*@).* .*)((らし)(?=い|かった|き|く｜けれ))": {
+            "filterFileRegex": "tex-\\d{3}\\.txt",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#f888f2"
+                }
+            ]
+        },
+        // notice: だろう
+        "(?<!^ *[./$:-].*|(?!.*@).* .*)(だろう)": {
+            "filterFileRegex": "tex-\\d{3}\\.txt",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#f888f2"
+                }
+            ]
+        },
+        // notice: まるで
+        "(?<!^ *[./$:-].*|(?!.*@).* .*)(まるで)": {
+            "filterFileRegex": "tex-\\d{3}\\.txt",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#f888f2"
+                }
+            ]
+        },
+        // notice: 逆接の助動詞 が
+        "(?<!^ *[./$:-].*|(?!.*@).* .*)(?<!｜[^》]*?)(?<=^|、|い|た|だ|う|く|ぐ|す|つ|ぬ|ぶ|む|る)(?<!あっち|こっち|さす|そっち|どっち|ほう|すがす|(?!.*な)\\p{scx=Han}.{0,2}い|向こう)(が)(?!ない[。、…]|すが)(?![^｜]*》)": {
+            "filterFileRegex": "tex-\\d{3}\\.txt",
+            "regexFlags": "gmu",
+            "decorations": [
+                {
+                    "color": "#6ebdeb"
+                }
+            ]
+        },
+        // notice: 逆接の助動詞 だけど
+        "(?<!^ *[./$:-].*|(?!.*@).* .*)(?<!｜[^》]*?)(?<!はず|ん)(だけど)(?![^｜]*》)": {
+            "filterFileRegex": "tex-\\d{3}\\.txt",
+            "regexFlags": "gmu",
+            "decorations": [
+                {
+                    "color": "#6ebdeb"
+                }
+            ]
+        },
+        // notice: 逆接の助動詞 けど
+        "(?<!^ *[./$:-].*|(?!.*@).* .*)(?<!｜[^》]*?)(?<=^|、|い|た|だ|う|く|ぐ|す|つ|ぬ|ぶ|む|る)(?<!はずだ|んだ)(けど)(?![^｜]*》|ね)": {
+            "filterFileRegex": "tex-\\d{3}\\.txt",
+            "regexFlags": "gmu",
+            "decorations": [
+                {
+                    "color": "#6ebdeb"
+                }
+            ]
+        },
+        // notice: 逆接の助動詞 とはいえ
+        "(?<!^ *[./$:-].*|(?!.*@).* .*)(?<!｜[^》]*?)(?<=^|、|い|た|だ|う|く|ぐ|す|つ|ぬ|ぶ|む|る)((とは)?[い言]え(?!る|ない)(ども|ど)?)(?![^｜]*》)": {
+            "filterFileRegex": "tex-\\d{3}\\.txt",
+            "regexFlags": "gmu",
+            "decorations": [
+                {
+                    "color": "#6ebdeb"
+                }
+            ]
+        },
+        // notice: 逆接の助動詞 にもかかわらず
+        "(?<!^ *[./$:-].*|(?!.*@).* .*)(?<!｜[^》]*?)(?<=^|、|い|た|だ|う|く|ぐ|す|つ|ぬ|ぶ|む|る)(にも(｜拘《かかわ》|かかわ)らず)(?![^｜]*》)": {
+            "filterFileRegex": "tex-\\d{3}\\.txt",
+            "regexFlags": "gmu",
+            "decorations": [
+                {
+                    "color": "#6ebdeb"
+                }
+            ]
+        },
+        // notice: 逆接の助動詞 一方
+        "(?<!^ *[./$:-].*|(?!.*@).* .*)(?<!｜[^》]*?)(?<=^|、|い|た|だ|う|く|ぐ|す|つ|ぬ|ぶ|む|る)(?<!(?![―…。、「『〈《（」』〉》）？！])\\p{scx=Han})(一方|いっぽう)(?!的|向(?![かきくけ]))(?![^｜]*》)": {
+            "filterFileRegex": "tex-\\d{3}\\.txt",
+            "regexFlags": "gmu",
+            "decorations": [
+                {
+                    "color": "#6ebdeb"
+                }
+            ]
+        },
+        // notice: 逆接の助動詞 も
+        "(?<!^ *[./$:-].*|(?!.*@).* .*)(?<!｜[^》]*?)(?<=^|、|い|た|だ|う|く|ぐ|す|つ|ぬ|ぶ|む|る)(?<!(?![―…。、「『〈《（」』〉》）？！])\\p{scx=Han}|\\p{scx=Han}.{0,2}い|いつ|つ)(も)(?!しな|でき|の|り)(?![^｜]*》)": {
+            "filterFileRegex": "tex-\\d{3}\\.txt",
+            "regexFlags": "gmu",
+            "decorations": [
+                {
+                    "color": "#6ebdeb"
+                }
+            ]
+        },
+        // notice: 逆接の接続詞 でも
+        "(?<!^ *[./$:-].*|(?!.*@).* .*)(?<!｜[^》]*?)(?<!と|ここに|そこに|どう|どこに|なん|何|ま|わけ|ワケ|[いん])(でも)(?![^｜]*》|う)": {
+            "filterFileRegex": "tex-\\d{3}\\.txt",
+            "regexFlags": "gmu",
+            "decorations": [
+                {
+                    "color": "#6ebdeb"
+                }
+            ]
+        },
+        // notice: 逆接の接続詞 しかし
+        "(?<!^ *[./$:-].*|(?!.*@).* .*)(?<!｜[^》]*?)(?<!も)(しかし)(?!て)(?![^｜]*》)": {
+            "filterFileRegex": "tex-\\d{3}\\.txt",
+            "regexFlags": "gmu",
+            "decorations": [
+                {
+                    "color": "#6ebdeb"
+                }
+            ]
+        },
+        // notice: 逆接の接続詞 しかして
+        "(?<!^ *[./$:-].*|(?!.*@).* .*)(?<!｜[^》]*?)(?<!も)(しかして)(?![^｜]*》)": {
+            "filterFileRegex": "tex-\\d{3}\\.txt",
+            "regexFlags": "gmu",
+            "decorations": [
+                {
+                    "color": "#6ebdeb"
+                }
+            ]
+        },
+        // notice: 逆接の接続詞 それでも
+        "(?<!^ *[./$:-].*|(?!.*@).* .*)(?<!｜[^》]*?)(それでも)(?![^｜]*》)": {
+            "filterFileRegex": "tex-\\d{3}\\.txt",
+            "regexFlags": "gmu",
+            "decorations": [
+                {
+                    "color": "#6ebdeb"
+                }
+            ]
+        },
+        // notice: 逆接の接続詞 だが
+        "(?<!^ *[./$:-].*|(?!.*@).* .*)(?<!｜[^》]*?)(だが)(?![^｜]*》)": {
+            "filterFileRegex": "tex-\\d{3}\\.txt",
+            "regexFlags": "gmu",
+            "decorations": [
+                {
+                    "color": "#6ebdeb"
+                }
+            ]
+        },
+        // notice: 逆接の接続詞 他方で
+        "(?<!^ *[./$:-].*|(?!.*@).* .*)(?<!｜[^》]*?)(?<!っ)(他方で?|たほうで?)(?![^｜]*》)": {
+            "filterFileRegex": "tex-\\d{3}\\.txt",
+            "regexFlags": "gmu",
+            "decorations": [
+                {
+                    "color": "#6ebdeb"
+                }
+            ]
+        },
+        // notice: 逆接の接続詞 方や
+        "(?<!^ *[./$:-].*|(?!.*@).* .*)(?<!｜[^》]*?)(方や|かたや)(?![^｜]*》)": {
+            "filterFileRegex": "tex-\\d{3}\\.txt",
+            "regexFlags": "gmu",
+            "decorations": [
+                {
+                    "color": "#6ebdeb"
+                }
+            ]
+        },
+        // notice: 逆接の接続詞 だというのに
+        "(?<!^ *[./$:-].*|(?!.*@).* .*)(?<!｜[^》]*?)(だと[言い]うのに)(?![^｜]*》)": {
+            "filterFileRegex": "tex-\\d{3}\\.txt",
+            "regexFlags": "gmu",
+            "decorations": [
+                {
+                    "color": "#6ebdeb"
+                }
+            ]
+        },
+        // notice: ことができる、ことができない
+        "(?<!^ *[./$:-].*|(?!.*@).* .*)((?<=う|く|す|つ|ぬ|ふ|む|ゆ|る)ことができ(?=[たる])|(?<=う|く|す|つ|ぬ|ふ|む|ゆ|る)ことができな(い|かった))(?![^｜]*》)": {
+            "filterFileRegex": "tex-\\d{3}\\.txt",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#f888f2"
+                }
+            ]
+        },
+        // 基本形
+        "(?<!^ *[./$:-].*|(?!.*@).* .*)(?<=(?!.*《)\\p{scx=Han}.*)((?<!しょ|そ|よ|ろ)う|く|ぐ|す|つ|ぬ|ぶ|む|る)(?!》)(?=[―…。、」』）？！])": {
+            "filterFileRegex": "tex-\\d{3}\\.txt",
+            "regexFlags": "gmu",
+            "decorations": [
+                {
+                    "color": "#88f882"
+                }
+            ]
+        },
+        // タ形
+        "(?<!^ *[./$:-].*|(?!.*@).* .*)(た)(?=[―…。、」』）？！])": {
+            "filterFileRegex": "tex-\\d{3}\\.txt",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#8888f2"
+                }
+            ]
+        },
+        // ダ形
+        "(?<!^ *[./$:-].*|(?!.*@).* .*)(?<=\\p{scx=Han}い|\\p{scx=Hira}{0,2}(?<!た)ん)(?<!くらい|げ|こと|の|ばかり|ふう|みたい|もの|よう|(?<!\\p{scx=Han})[いきしちにひみいり]|[えけげせてねへめれ]|\\p{scx=Han}|\\p{scx=Kana}|くらい|こと|の|ばかり|ふう|ほう|みたい|もの|よう|ために|ように)(だ)(?=[―…。、」』）？！])": {
+            "filterFileRegex": "tex-\\d{3}\\.txt",
+            "regexFlags": "gmu",
+            "decorations": [
+                {
+                    "color": "#8888f2"
+                }
+            ]
+        },
+        // 断定の「だ」
+        "(?<!^ *[./$:-].*|(?!.*@).* .*)(?<=\\p{scx=Han}\\p{scx=Hira}{0,3}|\\p{scx=Kana}|から|くらい|こと|たん|ところ|の|ばかり|はず|ふう|ほう|みたい|もの|よう|ために|ように|[いきしちにひみいり]|[えけげせてねへめれ])(?<!\\p{scx=Han}い)(だ)(?=[―…。、」』）？！])": {
+            "filterFileRegex": "tex-\\d{3}\\.txt",
+            "regexFlags": "gmu",
+            "decorations": [
+                {
+                    "color": "#f88882"
+                }
+            ]
+        },
+        // ない
+        "(?<!^ *[./$:-].*|(?!.*@).* .*)(ない)(?=[―…。、」』）？！])": {
+            "filterFileRegex": "tex-\\d{3}\\.txt",
+            "regexFlags": "gmu",
+            "decorations": [
+                {
+                    "color": "#ffc851"
+                }
+            ]
+        },
+        // 体言止め
+        "(?<!^ *[./$:-].*|(?!.*@).* .*)(((?![―…。、「『〈《（」』〉》）？！])\\p{scx=Han}|たち|(?![―…。、「『〈《（」』〉》）？！])\\p{scx=Kana})+)(?:《.*?》)?(?=[―…。、」』）？！])": {
+            "filterFileRegex": "tex-\\d{3}\\.txt",
+            "regexFlags": "gmu",
+            "decorations": [
+                {
+                    "borderStyle": "solid",
+                    "borderWidth": "0 0 1px 0",
+                    "borderColor": "#5ca04f"
+                }
+            ]
+        },
+        // その他
+        "(?<!^ *[./$:-].*|(?!.*@).* .*)(?!た|だ|(?<=た)ち)(?![―…。、「『〈《（」』〉》）？！])(\\p{scx=Hira})(?=[―…。、」』）？！])": {
+            "filterFileRegex": "tex-\\d{3}\\.txt",
+            "regexFlags": "gmu",
+            "decorations": [
+                {
+                    "color": "#f8f882"
+                }
+            ]
+        },
+        // ルビ
+        "(?<!^ *[./$:-].*|(?!.*@).* .*)(｜)(.*?)(《.*?》)([^｜]?)": {
+            "filterFileRegex": "tex-\\d{3}\\.txt",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "opacity": "0.43"
+                },
+                {},
+                {
+                    "opacity": "0.43"
+                }
+            ]
+        },
+        // 括弧、囲い記号
+        "(\\{.+?\\}|<.+?>|\\[.+?\\]|\\(.+?\\)|(?<symbol>[%@&~])(?!\\k<symbol>)(?!\\n).+?(\\k<symbol>))": {
+            "filterFileRegex": "tex-\\d{3}\\.txt",
+            "decorations": [
+                {
+                    "opacity": "0.43"
+                }
+            ]
+        },
+        // 括弧、囲い記号
+        "(?<symbol>[!?])(.*?)(\\k<symbol>)": {
+            "filterFileRegex": "tex-\\d{3}\\.txt",
+            "decorations": [
+                {
+                    "opacity": "0.43"
+                },
+                {
+                    "textDecoration": "1px underline #2d8f1a"
+                },
+                {
+                    "opacity": "0.43"
+                }
+            ]
+        },
+        // 全角スペース
+        "(?<!^ *[./$:-].*|(?!.*@).* .*)(　)": {
+            "filterFileRegex": "tex-\\d{3}\\.txt",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "border": "1px solid #7c6825"
+                }
+            ]
+        },
+        // 半角｢｣
+        "([｢｣])": {
+            "filterFileRegex": "tex-\\d{3}\\.txt",
+            "decorations": [
+                {
+                    "color": "#ff0000",
+                    "fontWeight": "bold",
+                    "textDecoration": "underline 1px wavy #ff0000"
+                }
+            ]
+        },
+/* # others
+   ## ##                   .   oooo
+   ## ##                 .o8   `888
+ #########    .ooooo.  .o888oo  888 .oo.    .ooooo.  oooo d8b  .oooo.o
+   ## ##     d88' `88b   888    888P"Y88b  d88' `88b `888""8P d88(  "8
+ #########   888   888   888    888   888  888ooo888  888     `"Y88b.
+   ## ##     888   888   888 .  888   888  888    .o  888     o.  )88b
+   ## ##     `Y8bod8P'   "888" o888o o888o `Y8bod8P' d888b    8""888P'
+*/
+        // 思考ノートのタイトル
+        "(?<=: +)(思考ノート.*)": {
+            "decorations": [
+                {
+                    "color": "#42e642",
+                    "textDecoration": "underline #42e642"
+                }
+            ]
+        },
+        // エピソード番号
+        "(?<=episode):? (\\d+)$": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#ffffff",
+                    "fontWeight": "bold"
+                }
+            ]
+        },
+        // エピソード番号
+        "(?<=episode):?( \\d+)$": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "backgroundColor": "#ad0d0d"
+                }
+            ]
+        },
+        // エピソード番号
+        "(?<=episode:? \\d?)(\\d)$": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "letterSpacing": "0.5em",
+                }
+            ]
+        },
+/* # MGMT
+   ## ##     ooo        ooooo   .oooooo.    ooo        ooooo ooooooooooooo
+   ## ##     `88.       .888'  d8P'  `Y8b   `88.       .888' 8'   888   `8
+ #########    888b     d'888  888            888b     d'888       888
+   ## ##      8 Y88. .P  888  888            8 Y88. .P  888       888
+ #########    8  `888'   888  888     ooooo  8  `888'   888       888
+   ## ##      8    Y     888  `88.    .88'   8    Y     888       888
+   ## ##     o8o        o888o  `Y8bood8P'   o8o        o888o     o888o
+*/
+        // リファレンス AI 向け
+        "(- not yet started)": {
+            "filterLanguageRegex": "markdown|search-result",
+            "decorations": [
+                {
+                    "color": "#00bb00"
+                }
+            ]
+        },
+        // ToDoリストの待機中
+        "- \\[(a\\d*)\\]": {
+            "filterLanguageRegex": "markdown|search-result",
+            "decorations": [
+                {
+                    "color": "#ffff00"
+                }
+            ]
+        },
+        // ToDoリストの順番待ち
+        "- \\[(\\d+)\\]": {
+            "filterLanguageRegex": "markdown|search-result",
+            "decorations": [
+                {
+                    "color": "#00ff00"
+                }
+            ]
+        },
+        // ToDoリストの実行中
+        "^.*- \\[([n0])\\]": {
+            "filterLanguageRegex": "markdown|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#ffbe33"
+                }
+            ]
+        },
+        // ToDoリストの実行中
+        "^(.*- \\[[n0]\\].*)": {
+            "filterLanguageRegex": "markdown|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "borderWidth": "0 0 1px 0",
+                    "borderStyle": "solid",
+                    "borderColor": "#ffbe33"
+                }
+            ]
+        },
+        // ToDoリストの実行中
+        "^(.).*\\[[n0]\\].*": {
+            "filterLanguageRegex": "markdown|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "transparent",
+                    "backgroundColor": "#ffbe33"
+                }
+            ]
+        },
+        // ToDoリストの待機中
+        "^(.*- \\[a\\d*\\].*)": {
+            "filterLanguageRegex": "markdown|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "borderWidth": "0 0 1px 0",
+                    "borderStyle": "solid",
+                    "borderColor": "#ffff00"
+                }
+            ]
+        },
+        // ToDoリストの待機中
+        "^(?=.*- \\[a\\d*\\].*)(.)": {
+            "filterLanguageRegex": "markdown|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "borderWidth": "0 0 1px 1px",
+                    "borderStyle": "solid",
+                    "borderColor": "#ffff00"
+                }
+            ]
+        },
+        // ToDoリストの順番待ち
+        "^(.*- \\[\\d+\\].*)": {
+            "filterLanguageRegex": "markdown|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "borderWidth": "0 0 1px 0",
+                    "borderStyle": "solid",
+                    "borderColor": "#00ff00"
+                }
+            ]
+        },
+        // ToDoリストの順番待ち
+        "^(?=.*- \\[\\d+\\].*)(.)": {
+            "filterLanguageRegex": "markdown|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "borderWidth": "0 0 1px 1px",
+                    "borderStyle": "solid",
+                    "borderColor": "#00ff00"
+                }
+            ]
+        },
+        // ToDoリストの表記の実行中、待機中、順番待ち
+        "^.*- \\[(?:[n0]|a\\d*|\\d+)\\] .*(.)$": {
+            "filterLanguageRegex": "markdown|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "letterSpacing": "500px"
+                }
+            ]
+        },
+        // オプション
+        "((?<=- \\[.\\] ).*? opt(?=\\n))": {
+            "filterLanguageRegex": "markdown|search-result",
+            "decorations": [
+                {
+                    "opacity": "0.43"
+                }
+            ]
+        },
+/* ## comment
+   ## ##     ## ##                                                                  o8o
+   ## ##     ## ##                                                                  `"'
+ ######### #########     .ooooo.   .ooooo.  ooo. .oo.  .oo.   ooo. .oo.  .oo.      oooo  ooo. .oo.
+   ## ##     ## ##      d88' `"Y8 d88' `88b `888P"Y88bP"Y88b  `888P"Y88bP"Y88b     `888  `888P"Y88b
+ ######### #########    888       888   888  888   888   888   888   888   888      888   888   888
+   ## ##     ## ##      888   .o8 888   888  888   888   888   888   888   888      888   888   888
+   ## ##     ## ##      `Y8bod8P' `Y8bod8P' o888o o888o o888o o888o o888o o888o    o888o o888o o888o
+*/
+        /*
+
+            コメントイン
+
+        */
+        // エピソード
+        "(-(?= episode:))": {
+            "filterFileRegex": "tex-\\d{3}\\.txt",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "transparent",
+                    "backgroundColor": "#ffffff6e"
+                }
+            ]
+        },
+        // シーケンス
+        "(-(?= sequence:))": {
+            "filterFileRegex": "tex-\\d{3}\\.txt",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "transparent",
+                    "backgroundColor": "#f354546e"
+                }
+            ]
+        },
+        // シーン
+        "(-(?= scene:))": {
+            "filterFileRegex": "tex-\\d{3}\\.txt",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "transparent",
+                    "backgroundColor": "#f7b53c6e"
+                }
+            ]
+        },
+        // ビートグループ
+        "(-(?= beat group:))": {
+            "filterFileRegex": "tex-\\d{3}\\.txt",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "transparent",
+                    "backgroundColor": "#8ef5496e"
+                }
+            ]
+        },
+        // ビート, ナレーション
+        "(-(?= beat:| narration:))": {
+            "filterFileRegex": "tex-\\d{3}\\.txt",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "transparent",
+                    "backgroundColor": "#43e9e96e"
+                }
+            ]
+        },
+        // コロン
+        "(:(?= ))": {
+            "filterFileRegex": "tex-\\d{3}\\.txt",
+            "decorations": [
+                {
+                    "opacity": "1"
+                }
+            ]
+        },
+        /*
+
+            コメントアウト
+
+        */
+        // 本文中のハイフン以下を暗転
+        "(^ *-.*)": {
+            "filterFileRegex": "tex-\\d{3}\\.txt",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "opacity": "0.43"
+                }
+            ]
+        },
+        // 本文中のピリオド以下を暗転
+        "(^ *\\..*)": {
+            "filterFileRegex": "tex-\\d{3}\\.txt",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "opacity": "0.43"
+                }
+            ]
+        },
+        // 本文中のシャープ以下を透明
+        "^.*?(#.*)$": {
+            "filterFileRegex": "tex-\\d{3}\\.txt",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "opacity": "0"
+                }
+            ]
+        },
+        // 本文中のコロンの前を暗転
+        "^(.*?):.*$": {
+            "filterFileRegex": "tex-\\d{3}\\.txt",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "opacity": "0.43"
+                }
+            ]
+        },
+        // 本文中の特殊ワードを透明
+        "^.*?(matters of desire|conflict|value change|world-building|meaning|interest|unpredictability of the end|sequence gist|sequence meaning of the sequence|episode|sequence|scene|beat group|gist)(?!:)": {
+            "filterFileRegex": "tex-\\d{3}\\.txt",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "opacity": "0"
+                }
+            ]
+        },
+/* # README.md
+   ## ##     ooooooooo.   oooooooooooo       .o.       oooooooooo.   ooo        ooooo oooooooooooo                             .o8
+   ## ##     `888   `Y88. `888'     `8      .888.      `888'   `Y8b  `88.       .888' `888'     `8                            "888
+ #########    888   .d88'  888             .8"888.      888      888  888b     d'888   888             ooo. .oo.  .oo.    .oooo888
+   ## ##      888ooo88P'   888oooo8       .8' `888.     888      888  8 Y88. .P  888   888oooo8        `888P"Y88bP"Y88b  d88' `888
+ #########    888`88b.     888    "      .88ooo8888.    888      888  8  `888'   888   888    "         888   888   888  888   888
+   ## ##      888  `88b.   888       o  .8'     `888.   888     d88'  8    Y     888   888       o .o.  888   888   888  888   888
+   ## ##     o888o  o888o o888ooooood8 o88o     o8888o o888bood8P'   o8o        o888o o888ooooood8 Y8P o888o o888o o888o `Y8bod88P"
+*/
+        // パスの表示
+        "(?<=^ *[*+-] |^ *\\d+\\. )(.*/)?([^/\\n]*?\\..+?)(?=:)": {
+            "filterFileRegex": "README\\.md",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "opacity": "0.43"
+                },
+                {
+                    "color": "#55bbff"
+                }
+            ]
+        },
+/* # structure
+   ## ##                 .                                      .
+   ## ##               .o8                                    .o8
+ #########   .oooo.o .o888oo oooo d8b oooo  oooo   .ooooo.  .o888oo oooo  oooo  oooo d8b  .ooooo.
+   ## ##    d88(  "8   888   `888""8P `888  `888  d88' `"Y8   888   `888  `888  `888""8P d88' `88b
+ #########  `"Y88b.    888    888      888   888  888         888    888   888   888     888ooo888
+   ## ##    o.  )88b   888 .  888      888   888  888   .o8   888 .  888   888   888     888    .o
+   ## ##    8""888P'   "888" d888b     `V88V"V8P' `Y8bod8P'   "888"  `V88V"V8P' d888b    `Y8bod8P'
+*/
+/* ## config
+   ## ##     ## ##                                      .o88o.  o8o
+   ## ##     ## ##                                      888 `"  `"'
+ ######### #########    .ooooo.   .ooooo.  ooo. .oo.   o888oo  oooo   .oooooooo
+   ## ##     ## ##     d88' `"Y8 d88' `88b `888P"Y88b   888    `888  888' `88b
+ ######### #########   888       888   888  888   888   888     888  888   888
+   ## ##     ## ##     888   .o8 888   888  888   888   888     888  `88bod8P'
+   ## ##     ## ##     `Y8bod8P' `Y8bod8P' o888o o888o o888o   o888o `8oooooo.
+                                                                     d"     YD
+                                                                     "Y88888P'
+*/
+/* unit
+   ## ##     ## ##     ## ##                             o8o      .
+   ## ##     ## ##     ## ##                             `"'    .o8
+ ######### ######### #########  oooo  oooo  ooo. .oo.   oooo  .o888oo
+   ## ##     ## ##     ## ##    `888  `888  `888P"Y88b  `888    888
+ ######### ######### #########   888   888   888   888   888    888
+   ## ##     ## ##     ## ##     888   888   888   888   888    888 .
+   ## ##     ## ##     ## ##     `V88V"V8P' o888o o888o o888o   "888"
+*/
+        // エピソード
+        "(-)(?= episode:)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "transparent",
+                    "backgroundColor": "#ffffff"
+                    // "backgroundColor": "#ffffff"
+                }
+            ]
+        },
+        // シーケンス
+        "(-)(?= sequence:)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "transparent",
+                    "backgroundColor": "#f35454"
+                    // "backgroundColor": "#f35454"
+                }
+            ]
+        },
+        // シーン
+        "(-)(?= scene:)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "transparent",
+                    "backgroundColor": "#f7b53c"
+                    // "backgroundColor": "#f7b53c"
+                }
+            ]
+        },
+        // ビートグループ
+        "(-)(?= beat group:)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "transparent",
+                    "backgroundColor": "#8ef549"
+                    // "backgroundColor": "#8ef549"
+                }
+            ]
+        },
+        // ビート, ナレーション
+        "(-)(?= beat:| narration:)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "transparent",
+                    "backgroundColor": "#43e9e9"
+                    // "backgroundColor": "#43e9e9"
+                }
+            ]
+        },
+        // 構造体で暗転
+        "^([^\\n:]*) [^\\n:]+:.*$": {
+            "filterFileRegex": "(structure|episode|sequence|scene|beat|narration).*\\.ya?ml",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "opacity": "0.43"
+                }
+            ]
+        },
+        // 構造体で暗転（検索結果）
+        " *\\d+:([^\\n:]*) [^\\n:]+:.*": {
+            "filterLanguageRegex": "search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "opacity": "0.43"
+                }
+            ]
+        },
+/* ### contents
+   ## ##     ## ##     ## ##                                         .                             .
+   ## ##     ## ##     ## ##                                       .o8                           .o8
+ ######### ######### #########    .ooooo.   .ooooo.  ooo. .oo.   .o888oo  .ooooo.  ooo. .oo.   .o888oo  .oooo.o
+   ## ##     ## ##     ## ##     d88' `"Y8 d88' `88b `888P"Y88b    888   d88' `88b `888P"Y88b    888   d88(  "8
+ ######### ######### #########   888       888   888  888   888    888   888ooo888  888   888    888   `"Y88b.
+   ## ##     ## ##     ## ##     888   .o8 888   888  888   888    888 . 888    .o  888   888    888 . o.  )88b
+   ## ##     ## ##     ## ##     `Y8bod8P' `Y8bod8P' o888o o888o   "888" `Y8bod8P' o888o o888o   "888" 8""888P'
+*/
+        // 価値要素
+        "(?<=value-change change: .*)(\\\\)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#15f3f3"
+                }
+            ]
+        },
+        "(?<=value-change change: .*)(/)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#e4d71f"
+                }
+            ]
+        },
+        "(?<=value-change change: .*)(\\.)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#ff0000"
+                }
+            ]
+        },
+        "(?<=value-change change: .*)((?<=\\.-{0})-)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#a1aed8"
+                }
+            ]
+        },
+        "(?<=value-change change: .*)((?<=\\.-{1})-)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#748cdb"
+                }
+            ]
+        },
+        "(?<=value-change change: .*)((?<=\\.-{2})-)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#597ae4"
+                }
+            ]
+        },
+        "(?<=value-change change: .*)((?<=\\.-{3})-)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#2e5aeb"
+                }
+            ]
+        },
+        "(?<=value-change change: .*)((?<=\\.-{4})-)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#003cff"
+                }
+            ]
+        },
+        "(?<=value-change change: .*)((?<=\\.\\+{0})\\+)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#eed3a2"
+                }
+            ]
+        },
+        "(?<=value-change change: .*)((?<=\\.\\+{1})\\+)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#f3c07e"
+                }
+            ]
+        },
+        "(?<=value-change change: .*)((?<=\\.\\+{2})\\+)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#eeac48"
+                }
+            ]
+        },
+        "(?<=value-change change: .*)((?<=\\.\\+{3})\\+)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#f3a42d"
+                }
+            ]
+        },
+        "(?<=value-change change: .*)((?<=\\.\\+{4})\\+)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#f38c16"
+                }
+            ]
+        },
+        /*
+
+            戦闘、エロス、メタファー
+
+        */
+        // 戦闘 true
+        "(?<=battle: )(true)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#5cffff",
+                    "textDecoration": "underline"
+                }
+            ]
+        },
+        // エロス true
+        "(?<=eros: )(true)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#ffa2e8",
+                    "textDecoration": "underline"
+                }
+            ]
+        },
+        // メタファー true
+        "(?<=metaphor: )(true)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#a0fa2a",
+                    "textDecoration": "underline"
+                }
+            ]
+        },
+/* ## elements
+   ## ##     ## ##               oooo                                                        .
+   ## ##     ## ##               `888                                                      .o8
+ ######### #########    .ooooo.   888   .ooooo.  ooo. .oo.  .oo.    .ooooo.  ooo. .oo.   .o888oo  .oooo.o
+   ## ##     ## ##     d88' `88b  888  d88' `88b `888P"Y88bP"Y88b  d88' `88b `888P"Y88b    888   d88(  "8
+ ######### #########   888ooo888  888  888ooo888  888   888   888  888ooo888  888   888    888   `"Y88b.
+   ## ##     ## ##     888    .o  888  888    .o  888   888   888  888    .o  888   888    888 . o.  )88b
+   ## ##     ## ##     `Y8bod8P' o888o `Y8bod8P' o888o o888o o888o `Y8bod8P' o888o o888o   "888" 8""888P'
+*/
+/* ### etc
+   ## ##     ## ##     ## ##                   .
+   ## ##     ## ##     ## ##                 .o8
+ ######### ######### #########    .ooooo.  .o888oo  .ooooo.
+   ## ##     ## ##     ## ##     d88' `88b   888   d88' `"Y8
+ ######### ######### #########   888ooo888   888   888
+   ## ##     ## ##     ## ##     888    .o   888 . 888   .o8
+   ## ##     ## ##     ## ##     `Y8bod8P'   "888" `Y8bod8P'
+*/
+        /*
+
+            特殊
+
+        */
+        // 先頭記号 スラッシュ, ドル
+        "- ([/$])": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#ffffff66"
+                }
+            ]
+        },
+        /*
+
+            共通
+
+        */
+        // ハイフン
+        "(?<!\\w)(?<= )(?<!^ +)(-{1,7})(?= |$)(?!\\w)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "opacity": "0.43"
+                }
+            ]
+        },
+        // クエスチョンマーク
+        "(?<!\\w)(?<= )(\\?+)(?= |$)(?!\\w)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#dd1a1a"
+                }
+            ]
+        },
+/* ### subject 主体
+   ## ##     ## ##     ## ##                           .o8           o8o                         .
+   ## ##     ## ##     ## ##                          "888           `"'                       .o8
+ ######### ######### #########    .oooo.o oooo  oooo   888oooo.     oooo  .ooooo.   .ooooo.  .o888oo
+   ## ##     ## ##     ## ##     d88(  "8 `888  `888   d88' `88b    `888 d88' `88b d88' `"Y8   888
+ ######### ######### #########   `"Y88b.   888   888   888   888     888 888ooo888 888         888
+   ## ##     ## ##     ## ##     o.  )88b  888   888   888   888     888 888    .o 888   .o8   888 .
+   ## ##     ## ##     ## ##     8""888P'  `V88V"V8P'  `Y8bod8P'     888 `Y8bod8P' `Y8bod8P'   "888"
+                                                                     888
+                                                                 .o. 88P
+                                                                 `Y888P
+*/
+        // general, no character, multi person, third person, mob, decoration, environment
+        "(?<!\\w)(gener|noCha|multi|third|mob--|decor|envir)(?= |$)(?!\\w)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#c7c2b7"
+                }
+            ]
+        },
+        // integration
+        "(?<!\\w)(integ)(?= |$)(?!\\w)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#7f80e7"
+                }
+            ]
+        },
+        // general
+        "(?<!\\w)(gener)(?= |$)(?!\\w)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "textDecoration": "1px underline #6fdd54"
+                }
+            ]
+        },
+        // no character
+        "(?<!\\w)(noCha)(?= |$)(?!\\w)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "textDecoration": "1px underline #9e9e24"
+                }
+            ]
+        },
+        // multi person
+        "(?<!\\w)(multi)(?= |$)(?!\\w)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "textDecoration": "1px underline #d6857f"
+                }
+            ]
+        },
+        // third person
+        "(?<!\\w)(third)(?= |$)(?!\\w)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "textDecoration": "1px underline #8447f7"
+                }
+            ]
+        },
+        // group
+        "(?<!\\w)(gr)(\\d{3})(?= |$)(?!\\w)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#e875ff"
+                },
+                {
+                    "color": "#c7c2b7"
+                }
+            ]
+        },
+        // environment
+        "(?<!\\w)(envir)(?= |$)(?!\\w)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "textDecoration": "1px underline #abf747"
+                }
+            ]
+        },
+/* ### lineage 系統
+   ## ##     ## ##     ## ##     oooo   o8o
+   ## ##     ## ##     ## ##     `888   `"'
+ ######### ######### #########    888  oooo  ooo. .oo.    .ooooo.   .oooo.    .oooooooo  .ooooo.
+   ## ##     ## ##     ## ##      888  `888  `888P"Y88b  d88' `88b `P  )88b  888' `88b  d88' `88b
+ ######### ######### #########    888   888   888   888  888ooo888  .oP"888  888   888  888ooo888
+   ## ##     ## ##     ## ##      888   888   888   888  888    .o d8(  888  `88bod8P'  888    .o
+   ## ##     ## ##     ## ##     o888o o888o o888o o888o `Y8bod8P' `Y888""8o `8oooooo.  `Y8bod8P'
+                                                                             d"     YD
+                                                                             "Y88888P'
+*/
+        // 共通
+        "(?<!\\w)(li\\d)(?= |$)(?!\\w)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#c7c2b7"
+                }
+            ]
+        },
+        // 0
+        "(?<!\\w)(li0)(?= |$)(?!\\w)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "textDecoration": "1px underline #f72323"
+                }
+            ]
+        },
+        // 1
+        "(?<!\\w)(li1)(?= |$)(?!\\w)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "textDecoration": "1px underline #68d828"
+                }
+            ]
+        },
+        // 2
+        "(?<!\\w)(li2)(?= |$)(?!\\w)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "textDecoration": "1px underline #317beb"
+                }
+            ]
+        },
+        // 3
+        "(?<!\\w)(li3)(?= |$)(?!\\w)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "textDecoration": "1px underline #ebdf31"
+                }
+            ]
+        },
+        // love
+        "(?<!\\w)(lov)(?= |$)(?!\\w)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#ff91e2"
+                }
+            ]
+        },
+        // intersection
+        "(?<!\\w)(int)(?= |$)(?!\\w)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#faad49"
+                }
+            ]
+        },
+/* ### information type 情報タイプ
+   ## ##     ## ##     ## ##         .
+   ## ##     ## ##     ## ##       .o8
+ ######### ######### #########   .o888oo oooo    ooo oo.ooooo.   .ooooo.
+   ## ##     ## ##     ## ##       888    `88.  .8'   888' `88b d88' `88b
+ ######### ######### #########     888     `88..8'    888   888 888ooo888
+   ## ##     ## ##     ## ##       888 .    `888'     888   888 888    .o
+   ## ##     ## ##     ## ##       "888"     .8'      888bod8P' `Y8bod8P'
+                                         .o..P'       888
+                                         `Y8P'       o888o
+*/
+        // actinon
+        "(?<!\\w)(act)(?= |$)(?!\\w)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#65a5ef"
+                }
+            ]
+        },
+        // event
+        "(?<!\\w)(evn)(?= |$)(?!\\w)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#5bc02c"
+                }
+            ]
+        },
+        // pair
+        "(?<!\\w)(pai)(?= |$)(?!\\w)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#cbce25"
+                }
+            ]
+        },
+        // psychology
+        "(?<!\\w)(psy)(?= |$)(?!\\w)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#e048ff"
+                    // "color": "#e048ff"
+                }
+            ]
+        },
+        // global desire
+        "(?<!\\w)(gDs)(?= |$)(?!\\w)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#ffa154"
+                }
+            ]
+        },
+        // local desire
+        "(?<!\\w)(lDs)(?= |$)(?!\\w)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#ffffff",
+                    "backgroundColor": "#00ff0088"
+                }
+            ]
+        },
+        // background
+        "(?<!\\w)(bgr)(?= |$)(?!\\w)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#c9956a"
+                }
+            ]
+        },
+        // information
+        "(?<!\\w)(inf)(?= |$)(?!\\w)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#33eeee"
+                }
+            ]
+        },
+        // hook
+        "(?<!\\w)(hok)(?= |$)(?!\\w)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#e61f1f"
+                }
+            ]
+        },
+        // decoration
+        "(?<!\\w)(dec)(?= |$)(?!\\w)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#eeac55"
+                }
+            ]
+        },
+        // decoration
+        "(?<!\\w)(?<=^.*?- ~?[/$][^ \\n]{5} dec [^ \\n]{3} [^ \\n]{5} [^ \\n] [^ \\n] [^ \\n]{7} [^ \\n]{3} [^ \\n]{4} [^ \\n] [^ \\n] [^ \\n]{7} )(.*)(?= |$)(?!\\w)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "opacity": "0.43"
+                }
+            ]
+        },
+/* ### basic structure 基本構造体
+   ## ##     ## ##     ## ##      .o8                           o8o                            .
+   ## ##     ## ##     ## ##     "888                           `"'                          .o8
+ ######### ######### #########    888oooo.   .oooo.    .oooo.o oooo   .ooooo.      .oooo.o .o888oo oooo d8b
+   ## ##     ## ##     ## ##      d88' `88b `P  )88b  d88(  "8 `888  d88' `"Y8    d88(  "8   888   `888""8P
+ ######### ######### #########    888   888  .oP"888  `"Y88b.   888  888          `"Y88b.    888    888
+   ## ##     ## ##     ## ##      888   888 d8(  888  o.  )88b  888  888   .o8    o.  )88b   888 .  888
+   ## ##     ## ##     ## ##      `Y8bod8P' `Y888""8o 8""888P' o888o `Y8bod8P'    8""888P'   "888" d888b
+*/
+        // causal relationship
+        "(?<!\\w)(csl)(?= |$)(?!\\w)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#94e9f5"
+                }
+            ]
+        },
+        // catch
+        "(?<!\\w)(?<= )(cat)(?= |$)(?!\\w)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#e76d91"
+                }
+            ]
+        },
+        // connection
+        "(?<!\\w)(?<= )(con)(?= |$)(?!\\w)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#f0ff6a"
+                    //"color": "#f0ff6a"
+                },
+            ]
+        },
+        // foreshadowing
+        "(?<!\\w)(?<= )(fsh)(?= |$)(?!\\w)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#aa88ff"
+                }
+            ]
+        },
+        // hints
+        "(?<!\\w)(?<= )(hnt)(?= |$)(?!\\w)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#6ae76a"
+                }
+            ]
+        },
+        // promise
+        "(?<!\\w)(?<= )(prm)(?= |$)(?!\\w)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#58eec1"
+                }
+            ]
+        },
+/* ### location information (basic structure)
+   ## ##     ## ##     ## ##     oooo                                    .    o8o
+   ## ##     ## ##     ## ##     `888                                  .o8    `"'
+ ######### ######### #########    888   .ooooo.   .ooooo.   .oooo.   .o888oo oooo   .ooooo.  ooo. .oo.
+   ## ##     ## ##     ## ##      888  d88' `88b d88' `"Y8 `P  )88b    888   `888  d88' `88b `888P"Y88b
+ ######### ######### #########    888  888   888 888        .oP"888    888    888  888   888  888   888
+   ## ##     ## ##     ## ##      888  888   888 888   .o8 d8(  888    888 .  888  888   888  888   888
+   ## ##     ## ##     ## ##     o888o `Y8bod8P' `Y8bod8P' `Y888""8o   "888" o888o `Y8bod8P' o888o o888o
+*/
+        // preparation, send
+        " [^ \\n]{7} [^ \\n]{3} ([ps])*": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#fcb275"
+                }
+            ]
+        },
+        // execution, reseive
+        " [^ \\n]{7} [^ \\n]{3} ([er])": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#4f6be7"
+                }
+            ]
+        },
+        // follow-up
+        " [^ \\n]{7} [^ \\n]{3} (f)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+
+                {
+                    "color": "#54b137"
+                }
+            ]
+        },
+        // connection
+        " [^ \\n]{7} [^ \\n]{3} (c)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#f0ff6a"
+                }
+            ]
+        },
+/* ### f or b シーンの裏表
+   ## ##     ## ##     ## ##      .o88o.                           .o8
+   ## ##     ## ##     ## ##      888 `"                          "888
+ ######### ######### #########   o888oo      .ooooo.  oooo d8b     888oooo.
+   ## ##     ## ##     ## ##      888       d88' `88b `888""8P     d88' `88b
+ ######### ######### #########    888       888   888  888         888   888
+   ## ##     ## ##     ## ##      888       888   888  888         888   888
+   ## ##     ## ##     ## ##     o888o      `Y8bod8P' d888b        `Y8bod8P'
+*/
+        // front
+        "(?<!\\w)(?<=.*[^ \\n]{5} [^ \\n]{3} [^ \\n]{3} [^ \\n]{5} )(f)(?= |$)(?!\\w)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#1fd2df"
+                }
+            ]
+        },
+        // back
+        "(?<!\\w)(?<=.*[^ \\n]{5} [^ \\n]{3} [^ \\n]{3} [^ \\n]{5} )(b)(?= |$)(?!\\w)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#af5fe9"
+                }
+            ]
+        },
+/* ### battle
+   ## ##     ## ##     ## ##      .o8                     .       .   oooo
+   ## ##     ## ##     ## ##     "888                   .o8     .o8   `888
+ ######### ######### #########    888oooo.   .oooo.   .o888oo .o888oo  888   .ooooo.
+   ## ##     ## ##     ## ##      d88' `88b `P  )88b    888     888    888  d88' `88b
+ ######### ######### #########    888   888  .oP"888    888     888    888  888ooo888
+   ## ##     ## ##     ## ##      888   888 d8(  888    888 .   888 .  888  888    .o
+   ## ##     ## ##     ## ##      `Y8bod8P' `Y888""8o   "888"   "888" o888o `Y8bod8P'
+*/
+        // battle
+        "(?<=^.*?- ~?[/$][^ \\n]{5} [^ \\n]{3} [^ \\n]{3} [^ \\n]{5} . )(b)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#ff0000"
+                }
+            ]
+        },
+/* ### same cnt 同じ具体内容の行
+   ## ##     ## ##     ## ##                                                                                 .
+   ## ##     ## ##     ## ##                                                                               .o8
+ ######### ######### #########    .oooo.o  .oooo.   ooo. .oo.  .oo.    .ooooo.      .ooooo.  ooo. .oo.   .o888oo
+   ## ##     ## ##     ## ##     d88(  "8 `P  )88b  `888P"Y88bP"Y88b  d88' `88b    d88' `"Y8 `888P"Y88b    888
+ ######### ######### #########   `"Y88b.   .oP"888   888   888   888  888ooo888    888        888   888    888
+   ## ##     ## ##     ## ##     o.  )88b d8(  888   888   888   888  888    .o    888   .o8  888   888    888 .
+   ## ##     ## ##     ## ##     8""888P' `Y888""8o o888o o888o o888o `Y8bod8P'    `Y8bod8P' o888o o888o   "888"
+*/
+        //
+        "(?<=^.*- \\$[^ \\n]{5} [^ \\n]{3} [^ \\n]{3} [^ \\n]{5} [^ \\n] [^ \\n] [^ \\n]{7} [^ \\n]{3} [^ \\n] [^ \\n]{7} )(.*)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "opacity": "0.43"
+                }
+            ]
+        },
+/* ### additional option
+   ## ##     ## ##     ## ##                     .o8        .o8                                  .    o8o
+   ## ##     ## ##     ## ##                    "888       "888                                .o8    `"'
+ ######### ######### #########    .oooo.    .oooo888   .oooo888          .ooooo.  oo.ooooo.  .o888oo oooo   .ooooo.  ooo. .oo.
+   ## ##     ## ##     ## ##     `P  )88b  d88' `888  d88' `888         d88' `88b  888' `88b   888   `888  d88' `88b `888P"Y88b
+ ######### ######### #########    .oP"888  888   888  888   888         888   888  888   888   888    888  888   888  888   888
+   ## ##     ## ##     ## ##     d8(  888  888   888  888   888  .o.    888   888  888   888   888 .  888  888   888  888   888
+   ## ##     ## ##     ## ##     `Y888""8o `Y8bod88P" `Y8bod88P" Y8P    `Y8bod8P'  888bod8P'   "888" o888o `Y8bod8P' o888o o888o
+                                                                                   888
+                                                                                  o888o
+
+*/
+        // cirironment （環境）
+        "^ *- [/$][^ \\n]{5} [^ \\n]{3} [^ \\n]{3} [^ \\n]{5} [^ \\n] [^ \\n] [^ \\n]{7} [^ \\n]{3} [^ \\n] (ciriron)(?= |$)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#9ac98e"
+                }
+            ]
+        },
+        // history
+        "^ *- [/$][^ \\n]{5} [^ \\n]{3} [^ \\n]{3} [^ \\n]{5} [^ \\n] [^ \\n] [^ \\n]{7} [^ \\n]{3} [^ \\n] (history)(?= |$)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#cea966"
+                }
+            ]
+        },
+        // fantasy
+        "^ *- [/$][^ \\n]{5} [^ \\n]{3} [^ \\n]{3} [^ \\n]{5} [^ \\n] [^ \\n] [^ \\n]{7} [^ \\n]{3} [^ \\n] (fantasy)(?= |$)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#97e5e7"
+                }
+            ]
+        },
+        // results
+        "^ *- [/$][^ \\n]{5} [^ \\n]{3} [^ \\n]{3} [^ \\n]{5} [^ \\n] [^ \\n] [^ \\n]{7} [^ \\n]{3} [^ \\n] (results)(?= |$)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#7981ee"
+                }
+            ]
+        },
+        // threat
+        "^ *- [/$][^ \\n]{5} [^ \\n]{3} [^ \\n]{3} [^ \\n]{5} [^ \\n] [^ \\n] [^ \\n]{7} [^ \\n]{3} [^ \\n] (threat-)(?= |$)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#bb7eda"
+                }
+            ]
+        },
+        // favorable
+        "^ *- [/$][^ \\n]{5} [^ \\n]{3} [^ \\n]{3} [^ \\n]{5} [^ \\n] [^ \\n] [^ \\n]{7} [^ \\n]{3} [^ \\n] (favorbl)(?= |$)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#d88d8d"
+                }
+            ]
+        },
+        // thought
+        "^ *- [/$][^ \\n]{5} [^ \\n]{3} [^ \\n]{3} [^ \\n]{5} [^ \\n] [^ \\n] [^ \\n]{7} [^ \\n]{3} [^ \\n] (thought)(?= |$)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#a5bd80"
+                }
+            ]
+        },
+/* # Markdown
+   ## ##     ooo        ooooo                    oooo              .o8
+   ## ##     `88.       .888'                    `888             "888
+ #########    888b     d'888   .oooo.   oooo d8b  888  oooo   .oooo888   .ooooo.  oooo oooo    ooo ooo. .oo.
+   ## ##      8 Y88. .P  888  `P  )88b  `888""8P  888 .8P'   d88' `888  d88' `88b  `88. `88.  .8'  `888P"Y88b
+ #########    8  `888'   888   .oP"888   888      888888.    888   888  888   888   `88..]88..8'    888   888
+   ## ##      8    Y     888  d8(  888   888      888 `88b.  888   888  888   888    `888'`888'     888   888
+   ## ##     o8o        o888o `Y888""8o d888b    o888o o888o `Y8bod88P" `Y8bod8P'     `8'  `8'     o888o o888o
+*/
+        // 見出し 1 <h1>
+        "^(#) ": {
+            "filterLanguageRegex": "text|markdown|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#ffffffff",
+                    "fontWeight": "normal",
+                    "backgroundColor": "#ffffff"
+                }
+            ]
+        },
+        // 見出し 2 <h2>
+        "^(#)# ": {
+            "filterLanguageRegex": "text|markdown|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#ffffffdd",
+                    "fontWeight": "normal",
+                    "backgroundColor": "#ffffff99"
+                }
+            ]
+        },
+        // 見出し 3 <h3>
+        "^(#)## ": {
+            "filterLanguageRegex": "text|markdown|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#ffffffbb",
+                    "fontWeight": "normal",
+                    "backgroundColor": "#ffffff44"
+                }
+            ]
+        },
+        // 見出し 4 <h4>
+        "^(#)### ": {
+            "filterLanguageRegex": "text|markdown|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#ffffff99",
+                    "fontWeight": "normal"
+                }
+            ]
+        },
+        // 強調 <strong> 非ASCII
+        "((?<char>[_*]{2})[^\\p{ASCII}\\n]*?(\\k<char>))": {
+            "filterLanguageRegex": "text|markdown|search-result",
+            "decorations": [
+                {
+                    "color": "#569cd6",
+                    "fontWeight": "normal"
+                },
+                {
+                    "opacity": "0.43"
+                },
+                {
+                    "opacity": "0.43"
+                }
+            ]
+        },
+        // 強調 <strong>
+        " ((?<char>[_*]{2}).*?(\\k<char>)) ": {
+            "filterLanguageRegex": "text|markdown|search-result",
+            "decorations": [
+                {
+                    "color": "#569cd6",
+                    "fontWeight": "normal"
+                },
+                {
+                    "opacity": "0.43"
+                },
+                {
+                    "opacity": "0.43"
+                }
+            ]
+        },
+        // 強調 <em> 非ASCII
+        "((?<char>[_*])[^\\p{ASCII}\\n]*?(?!\\k<char>))": {
+            "filterLanguageRegex": "text|markdown|search-result",
+            "decorations": [
+                {
+                    "color": "#c686c0",
+                    "fontWeight": "normal"
+                },
+                {
+                    "opacity": "0.43"
+                },
+                {
+                    "opacity": "0.43"
+                }
+            ]
+        },
+        // 強調 <em>
+        " ((?<char>[_*]).*?(?!\\k<char>)) ": {
+            "filterLanguageRegex": "text|markdown|search-result",
+            "decorations": [
+                {
+                    "color": "#c686c0",
+                    "fontWeight": "normal"
+                },
+                {
+                    "opacity": "0.43"
+                },
+                {
+                    "opacity": "0.43"
+                }
+            ]
+        },
+        // リストの拡張
+        "^ *(\\+) ": {
+            "filterLanguageRegex": "text|markdown|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "transparent",
+                    "backgroundColor": "#26ce26",
+                    "borderRadius": "5px"
+                }
+            ]
+        },
+        // 改行 <br>
+        "(?<=[^\\s]+)( {2,})$": {
+            "filterLanguageRegex": "text|markdown|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "textDecoration": "underline 1px wavy #a6e228"
+                }
+            ]
+        },
+        // 打ち消し <s>
+        "(~~.*?~~)": {
+            "filterLanguageRegex": "text|markdown|search-result",
+            "decorations": [
+                {
+                    "opacity": "0.43",
+                    "textDecoration": "none"
+                }
+            ]
+        },
+        // 引用 <blockquote>
+        "(?<=^ *|^ *)(>+ .*)": {
+            "filterLanguageRegex": "text|markdown|search-result",
+            "decorations": [
+                {
+                    "color": "#77ee88"
+                }
+            ]
+        },
+        // ToDoリストの完了
+        "^ *(- \\[x\\] .*)": {
+            "filterLanguageRegex": "text|markdown|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "opacity": "0.43"
+                }
+            ]
+        },
+/* # default
+   ## ##           .o8             .o88o.                       oooo      .
+   ## ##          "888             888 `"                       `888    .o8
+ #########    .oooo888   .ooooo.  o888oo   .oooo.   oooo  oooo   888  .o888oo
+   ## ##     d88' `888  d88' `88b  888    `P  )88b  `888  `888   888    888
+ #########   888   888  888ooo888  888     .oP"888   888   888   888    888
+   ## ##     888   888  888    .o  888    d8(  888   888   888   888    888 .
+   ## ##     `Y8bod88P" `Y8bod8P' o888o   `Y888""8o  `V88V"V8P' o888o   "888"
+*/
+/* ## txt, md, yml
+   ## ##     ## ##         .                   .                                  .o8                                       oooo
+   ## ##     ## ##       .o8                 .o8                                 "888                                       `888
+ ######### #########   .o888oo oooo    ooo .o888oo        ooo. .oo.  .oo.    .oooo888         oooo    ooo ooo. .oo.  .oo.    888
+   ## ##     ## ##       888    `88b..8P'    888          `888P"Y88bP"Y88b  d88' `888          `88.  .8'  `888P"Y88bP"Y88b   888
+ ######### #########     888      Y888'      888           888   888   888  888   888           `88..8'    888   888   888   888
+   ## ##     ## ##       888 .  .o8"'88b     888 . .o.     888   888   888  888   888  .o.       `888'     888   888   888   888
+   ## ##     ## ##       "888" o88'   888o   "888" Y8P    o888o o888o o888o `Y8bod88P" Y8P        .8'     o888o o888o o888o o888o
+                                                    '                                   '     .o..P'
+                                                                                              `Y8P'
+*/
+        // スペースのみ
+        "^( +)$": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "textDecoration": "underline 1px #d6f06444"
+                }
+            ]
+        },
+        // blank
+        "^(?: *| *(?=.*: ).*| *- )(blank)(?: ?#.*)?$": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#00bb00"
+                }
+            ]
+        },
+        // シャープ以下を暗転
+        "(#.*)": {
+            "filterLanguageRegex": "text|yaml",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "opacity": "0.43"
+                }
+            ]
+        },
+        /*
+
+          特殊な語
+
+        */
+        // decided, rejected
+        "(?<=<= |=> )(decided|rejected)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "decorations": [
+                {
+                    "color": "#ffeb37"
+                }
+            ]
+        },
+        // notice, point
+        "(?<=<= |=> )(notice|point)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "decorations": [
+                {
+                    "color": "#ff3030"
+                }
+            ]
+        },
+        // notice, point
+        "(.*(?<=<= |=> )(notice|point))": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "decorations": [
+                {
+                    "borderWidth": "0 1px 1px 0",
+                    "borderStyle": "solid",
+                    "borderColor": "#ff3030"
+                }
+            ]
+        },
+        // notice, point
+        "(?<=(?<=<= |=> )notic|(?<=<= |=> )poin)([et])": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "decorations": [
+                {
+                    "letterSpacing": "0.5em"
+                }
+            ]
+        },
+        // key point
+        "(?<=（|,)(key point)(?=）|,)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "decorations": [
+                {
+                    "color": "#ff3030"
+                }
+            ]
+        },
+        // resolve, foreshadowing, hints, promise
+        "(?:<= |=> )?(resolve|foreshadowing|hints|promise)(?!:)(?:<= |=> )?": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result|search-result",
+            "decorations": [
+                {
+                    "color": "#f837ff"
+                }
+            ]
+        },
+        // resolve, foreshadowing, hints, promise
+        "(.*(resolve|foreshadowing|hints|promise)(?!:)(.*)?)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "decorations": [
+                {
+                    "borderWidth": "0 1px 1px 0",
+                    "borderStyle": "solid",
+                    "borderColor": "#f837ff"
+                }
+            ]
+        },
+        // resolve, foreshadowing, hints, promise
+        "(?<=resolve?(?:(?!.*:).*)|foreshadowing?(?:(?!.*:).*)?|hints?(?:(?!.*:).*)?|promise?(?:(?!.*:).*)?)(.)$": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "letterSpacing": "10px"
+                }
+            ]
+        },
+        // rejected
+        "((?=(?!.*(- |\\+ |\\* |\\d+\\. )).*<= rejected).*)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "decorations": [
+                {
+                    "opacity": "0.43"
+                }
+            ]
+        },
+        // 括弧（リファレンスの場合）
+        "(ref\\d*\\((?=.*\\).*)|(?<=ref\\d*\\([^\\(]*?)\\))": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "decorations": [
+                {
+                    "color": "#f3ac50"
+                }
+            ]
+        },
+        // 括弧
+        "(\\[)(?=.*,).*?(\\])": {
+            "filterLanguageRegex": "yaml|search-result",
+            "decorations": [
+                {
+                    "color": "#ff0000"
+                },
+                {
+                    "color": "#ff0000"
+                }
+            ]
+        },
+        /*
+
+            行
+
+        */
+        // 行頭の強調
+        "(?<=^ *[*+-]? | *[*+-] \\[.\\] |^ *\\d+\\. |^ *.*?: )(\\^)(?!$)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "transparent",
+                    "backgroundColor": "#ff00bb",
+                    "borderRadius": "10px"
+                }
+            ]
+        },
+        // 行頭の強調
+        "(?<=^ *[*+-]? | *[*+-] \\[.\\] |^ *\\d+\\. |^ *.*?: )(~)(?!~|$)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "transparent",
+                    "backgroundColor": "#00aaff",
+                    "borderRadius": "10px"
+                }
+            ]
+        },
+        // 行の強調 1
+        "^ *(?:[-+*] )?([^@\\n]*)(@)$": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "borderWidth": "0 0 1px 0",
+                    "borderStyle": "solid"
+                },
+                {
+                    "color": "transparent"
+                }
+            ]
+        },
+        // 行の強調 2
+        "^ *(?:[-+*] )?([^@\\n]*)(@@)$": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "borderWidth": "0 0 1px 0",
+                    "borderStyle": "dashed",
+                    "borderColor": "#ffffff88"
+                },
+                {
+                    "color": "transparent"
+                }
+            ]
+        },
+        // 行の強調 3
+        "^ *(?:[-+*] )?([^@\\n]*)(@@@)$": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "borderWidth": "0 0 1px 0",
+                    "borderStyle": "dashed",
+                    "borderColor": "#ffffff44"
+                },
+                {
+                    "color": "transparent"
+                }
+            ]
+        },
+        // 最大の強調
+        "(maxenphasis)(.*?)(maxenphasis)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "decorations": [
+                {
+                    "color": "transparent",
+                    "backgroundColor": "#ffffff",
+                    "borderWidth": "5px 0 5px 5px",
+                    "boerderStyle": "solid",
+                    "borderColor": "#ffffff"
+                },
+                {
+                    "color": "#ffffff",
+                    "backgroundColor": "#e43333",
+                    "borderWidth": "5px 0 5px 0",
+                    "boerderStyle": "solid",
+                    "borderColor": "#e43333"
+                },
+                {
+                    "color": "transparent",
+                    "backgroundColor": "#ffffff",
+                    "borderWidth": "5px 5px 5px 0",
+                    "boerderStyle": "solid",
+                    "borderColor": "#ffffff"
+                }
+            ]
+        },
+        // 暗転（ピリオド）
+        "(?:^ *|^ *[*+-] |^ *[*+-] \\[.\\] |^ *\\d+\\. |^ *.*?: )(?<!change: )(\\..*)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "opacity": "0.43"
+                }
+            ]
+        },
+        /*
+
+          区切りなどの記号
+
+        */
+        // 矢印
+        "(<=>?|=>)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "decorations": [
+                {
+                    "color": "#66d9ef"
+                }
+            ]
+        },
+        // my リンク
+        "([:=]\\[.*?\\])*": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "decorations": [
+                {
+                    "color": "#ae81ff"
+                }
+            ]
+        },
+        // 参照先括弧
+        "(;)(.+?)(;)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "decorations": [
+                { // セミコロン
+                    "color": "#ff0000"
+                },
+                { // 内容物
+                    "color": "#f776d6"
+                },
+                { // セミコロン
+                    "color": "#ff0000"
+                }
+            ]
+        },
+        // ドメイン、パスを表すピリオドとスラッシュ
+        "(?<=\\p{scx=Han}|\\p{scx=Hira}|\\p{scx=Kana}|;)([./])(?=ref\\d{2,3}\\(.*?\\)|\\p{scx=Han}|\\p{scx=Hira}|\\p{scx=Kana})": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "filterFileRegex": "^(?!.*README\\.md|.*MGMT\\.md).*$",
+            "regexFlags": "gu",
+            "decorations": [
+                {
+                    "color": "#00ffff"
+                }
+            ]
+        },
+        /*
+
+          数字その他
+
+        */
+        // 数字
+        "(?<!^#.*|;.*|ref.*|[^ \\d\\n]\\d*|episode:? \\d*)(?!(?<=[psecrf])\\d{3})(\\d+)(?= |,|:|\\(|\\)|/|$|\\})": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#ae81ff"
+                }
+            ]
+        },
+        // 日時
+        "(\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2})?)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "decorations": [
+                {
+                    "color": "#ae81ff"
+                }
+            ]
+        },
+        // 論理値
+        "(?<![\\d\\w])((?<!battle: |eros: |metaphor: )true|false)(?![\\d\\w])": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "decorations": [
+                {
+                    "color": "#ae81ff"
+                }
+            ]
+        },
+        // none
+        "(?<![\\d\\w])(none)(?![\\d\\w])": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "decorations": [
+                {
+                    "color": "#ae81ff"
+                }
+            ]
+        },
+        // イコール
+        "(?<!<)(=)(?!>)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#ff0000"
+                }
+            ]
+        },
+        // コンマ、バックスラッシュ、括弧
+        "([,\\\\()])": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#ff0000"
+                }
+            ]
+        },
+        // スラッシュ
+        "(?<!^ *- )(/)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#ff0000"
+                }
+            ]
+        },
+        // ピロオド
+        "(?<!^ *\\d+)(\\.)": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#ff0000"
+                }
+            ]
+        },
+        // プラス, アスタリスク
+        "(?<=^[^ \\n]+ ?)([+*])(?= )": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#ff0000"
+                }
+            ]
+        },
+        // ハイフン
+        "(?<!^ *- [/$].*)(?<!^ *)(?<!-|思考ノート )(-)(?!-| )": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "filterFileRegex": "^(?!.*tex-).*$",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#ff0000"
+                }
+            ]
+        },
+        // コロン
+        "(:)(?! )": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "decorations": [
+                {
+                    "color": "#ffff00"
+                }
+            ]
+        },
+        // コロン
+        "(:) ": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "decorations": [
+                {
+                    "color": "#ff0000"
+                }
+            ]
+        },
+        // チェックボックス
+        "\\[(.)\\]": {
+            "filterLanguageRegex": "text|markdown|yaml|search-result",
+            "decorations": [
+                {
+                    "color": "#d4884a"
+                }
+            ]
+        },
+/* ## txt, md
+   ## ##     ## ##         .                   .
+   ## ##     ## ##       .o8                 .o8
+ ######### #########   .o888oo oooo    ooo .o888oo
+   ## ##     ## ##       888    `88b..8P'    888
+ ######### #########     888      Y888'      888
+   ## ##     ## ##       888 .  .o8"'88b     888 .
+   ## ##     ## ##       "888" o88'   888o   "888"
+*/
+        // 前景の基本色
+        "(?<=[|>*+-] +|\\d+\\. +).*|(?<![|>*+-] +|\\d+\\. +)([^｢｣]*)": {
+            "filterLanguageRegex": "text|search-result",
+            "decorations": [
+                {
+                    "color": "#cecebf"
+                }
+            ]
+        },
+/* ## yml
+   ## ##     ## ##                                   oooo
+   ## ##     ## ##                                   `888
+ ######### #########   oooo    ooo ooo. .oo.  .oo.    888
+   ## ##     ## ##      `88.  .8'  `888P"Y88bP"Y88b   888
+ ######### #########     `88..8'    888   888   888   888
+   ## ##     ## ##        `888'     888   888   888   888
+   ## ##     ## ##         .8'     o888o o888o o888o o888o
+                       .o..P'
+                       `Y8P'
+*/
+        // ヘッディング（コロン、セミコロン、イコール、シャープまたはnttを含まず末尾が。、」でない行）
+        "^ *(?!.*[:;=#]|.*ntt)(.*)(?<!。|」)$": {
+            "filterFileRegex": "(things|subject)\\.ya?ml",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "borderWidth": "0 0 1px 0",
+                    "borderStyle": "solid",
+                    "borderColor": "#ffffff"
+                }
+            ]
+        },
+        // ヘッディング（最上位の配列）
+        "^(-) ": {
+            "filterLanguageRegex": "yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "backgroundColor": "#ffffff"
+                }
+            ]
+        },
+        // リストの番号の強調（Markdown準拠）
+        "([\\d\\w]+\\. )": {
+            "filterLanguageRegex": "yaml|search-result",
+            "decorations": [
+                {
+                    "color": "#ffff00"
+                }
+            ]
+        },
+        // 前景の基本色（コロンなし、ただし矢印は対象外）
+        "(?!.*:)(.*)( <=>? | => )?.*": {
+            "filterLanguageRegex": "yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#cecebf"
+                }
+            ]
+        },
+        // 前景の基本色（コロン以下、ただし論理値、プラス、ハイフンを含まない）
+        "(?<=.*: |.*[/$])(?!.*(?<![\\d\\w])true(?![\\d\\w])|.*(?<![\\d\\w])false(?![\\d\\w])|.*\\+|.*-)(.*)": {
+            "filterLanguageRegex": "yaml|search-result",
+            "regexFlags": "gm",
+            "decorations": [
+                {
+                    "color": "#cecebf"
+                }
+            ]
+        }
+    }
+}

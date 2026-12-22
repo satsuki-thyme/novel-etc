@@ -7,33 +7,32 @@
 # o888o o888o `Y888""8o o888o o888o o888o `Y8bod8P'     `Y8bod8P' `Y888""8o o888o o888o o888o o888o `Y8bod8P' d888b    
 
   - dn: # 名前
-    desire:
-      blank # 欲求
+    type:
+      導き手 # プロットのタイプ
 
-    plot requirements:
-      type:
-        導き手 # プロットのタイプ
+    contents:
+      desire:
+        blank # 欲求
 
-      contents:
-        target:
-          blank # 対立相手・物事
+      target:
+        blank # 対立相手・物事
 
-        how to exploit weaknesses:
-          blank # 弱点を突く方法と戦う方法
+      how to exploit weaknesses:
+        blank # 弱点を突く方法と戦う方法
 
-        how to exit:
-          blank # 退場する方法
+      how to exit:
+        blank # 退場する方法
 
-        reason for exit (weaknesses):
-          blank # 退場した理由
+      reason for exit (weaknesses):
+        blank # 退場した理由
 
-        relationship with plot of target:
-          type:
-            blank # 対立相手・物事との関係
+      relationship with plot of target:
+        type:
+          blank # 対立相手・物事との関係
 
-          wrong point:
-            blank # 試練を乗り越えられなかった間違ったポイント
+        wrong point:
+          blank # 試練を乗り越えられなかった間違ったポイント
 
-    what to do:
-      blank # けっきょく何をするのか
+      what to did:
+        blank # けっきょく何をしたのか
 
